@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import TodoForm from './TodoForm';
 import TodoItem from './TodoItem';
 
+import {createTodo} from '../actions/todo';
+
 export interface Todo {
 	id: string;
 	title: string;
@@ -44,12 +46,17 @@ export default function TodoList({ initialTodos }: TodoListProps) {
 		setLoading(true);
 		setError(null);
 		try {
+
+			//server action calling
+			const result = await createTodo(title.trim());
+			console.log(result);
+
 			const res = await fetch('/api/todos', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({ title }),
 			});
-			if (!res.ok) throw new Error('Failed to create todo');
+			if (!res.ok ) throw new Error('Failed to create todo');
 			await fetchTodos();
 		} catch (e) {
 			setError(e instanceof Error ? e.message : 'Failed to create todo');
