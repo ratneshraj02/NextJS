@@ -16,11 +16,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 		<html
 			lang="en"
 			className={poppins.className}>
-			<body className="min-h-full flex flex-col">
-				<h1>Header</h1>
-				{children}
-				<h2>Footer</h2>
-			</body>
+			<body className="min-h-full flex flex-col">{children}</body>
 		</html>
 	);
 }

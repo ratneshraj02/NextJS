@@ -13,7 +13,7 @@ export async function GET() {
 		);
 	} catch (error) {
 		return NextResponse.json(
-			{ error: 'Failed to fetch todos' },
+			{ error: 'Failed to fetch Todos' },
 			{ status: 500 },
 		);
 	}
@@ -30,13 +30,13 @@ export async function POST(request: NextRequest) {
 			);
 		}
 
-		const todo = db.orm.public.Todo.create({ title, updatedAt: new Date() });
+		const todo = await db.orm.public.Todo.create({ title, updatedAt: new Date() });
 
-		NextResponse.json({ success: true, data: todo }, { status: 201 });
+		return NextResponse.json({ success: true, data: todo }, { status: 201 });
 	} catch (error) {
-		NextResponse.json(
-			{ success: false, error: 'Failed to create Todo' },
-			{ status: 401 },
+		return NextResponse.json(
+			{ success: false, error: 'Failed to Add Todo' },
+			{ status: 500 },
 		);
 	}
 }
