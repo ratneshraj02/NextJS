@@ -1,0 +1,9 @@
+// use prisma-8
+
+model Todo {
+  id        String   @id @onCreate(uuid())
+  title     String
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @onUpdate(now())
+}
