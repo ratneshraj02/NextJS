@@ -1,0 +1,14 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model Todo {
+  id String @id @onCreate(uuid())
+  title String
+  is_completed Boolean @default(false)
+  createdAt DateTime @onCreate(now())
+  updatedAt DateTime @onUpdate(now())
+}
