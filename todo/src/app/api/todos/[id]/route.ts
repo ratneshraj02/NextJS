@@ -69,13 +69,13 @@ export async function PUT(
 
 //update to task completed : is_completed:true
 export async function PATCH(
-
+	// Fixed: route handler must accept the Request/NextRequest as the first parameter before the context.
 	request: NextRequest,
 	{ params }: { params: Promise<{ id: string }> },
 ) {
 	try {
 		const { id } = await params;
-		const body = await request.json();
+		const body = await request.json().catch(() => ({}));
 		const is_completed =
 			typeof body?.is_completed === 'boolean' ? body.is_completed : true;
 
@@ -102,6 +102,8 @@ export async function PATCH(
 
 //delete
 export async function DELETE(
+	// Fixed: route handler must accept the Request/NextRequest as the first parameter before the context.
+	_request: NextRequest,
 	{ params }: { params: Promise<{ id: string }> },
 ) {
 	try {

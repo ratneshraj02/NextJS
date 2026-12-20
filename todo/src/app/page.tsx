@@ -1,9 +1,5 @@
-"use client";
+import { TodoApp } from "../components/todo-app";
 
 export default function Home() {
-  return (
-    <div>
-      Home Page
-    </div>
-  );
+  return <TodoApp />;
 }
